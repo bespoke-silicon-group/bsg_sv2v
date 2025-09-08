@@ -24,6 +24,14 @@ set_app_var verilogout_no_tri                true                      ;# Make u
 set_app_var hdlin_ff_always_sync_set_reset   true                      ;# Try to infer synchronous set/reset logic
 set_app_var hdlin_ff_always_async_set_reset  false                     ;# Don't try to infer asynchronous set/reset logic
 
+### Do additional design setup
+
+if {[info exists ::env(SETUP_FILE)]} {
+    if {[file exists $::env(SETUP_FILE)]} {
+        source -echo -verbose $::env(SETUP_FILE)
+    }
+}
+
 ### Read in the filelist
 
 # Here we read in the filelist. For our designs, we often use VCS filelists to
